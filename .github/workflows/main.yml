@@ -22,13 +22,14 @@ jobs:
           cd packages
           # 2. 锁定目录并下载
           git sparse-checkout set net/strongswan
-          git checkout master
+          git checkout openwrt-25.12
           cd ..
 
       - name: Check for Changes and Apply Modification
         id: check_sync
         run: |
           # 3. 准备存放目录
+          rm -rf strongswan
           mkdir -p strongswan
           
           # 4. 同步文件（仅复制内容，不带上游的 .git）
